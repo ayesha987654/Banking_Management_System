@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+
+<StackPane fx:controller="com.bms.controller.LoginController"
+           xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           prefWidth="900"
+           prefHeight="600"
+           style="-fx-background-color: #101827;">
+
+    <HBox alignment="CENTER" spacing="0">
+
+        <VBox alignment="CENTER" spacing="22" prefWidth="430"
+              style="-fx-background-color: #172438;">
+
+            <padding>
+                <Insets top="45" right="45" bottom="45" left="45"/>
+            </padding>
+
+            <Label text="BMS"
+                   style="-fx-font-size: 42px; -fx-font-weight: bold; -fx-text-fill: #4DA3FF;"/>
+
+            <Label text="BANKING MANAGEMENT SYSTEM"
+                   style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+            <Label text="Secure banking. Simple management."
+                   style="-fx-font-size: 13px; -fx-text-fill: #AAB8CA;"/>
+
+        </VBox>
+
+        <VBox alignment="CENTER" spacing="18" prefWidth="470"
+              style="-fx-background-color: #FFFFFF;">
+
+            <padding>
+                <Insets top="55" right="55" bottom="55" left="55"/>
+            </padding>
+
+            <Label text="Welcome Back"
+                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #172438;"/>
+
+            <Label text="Sign in to your account"
+                   style="-fx-font-size: 14px; -fx-text-fill: #64748B;"/>
+
+            <Label text="Username"
+                   style="-fx-font-size: 13px; -fx-text-fill: #334155;"/>
+
+            <TextField fx:id="usernameField"
+                       promptText="Enter your username"
+                       prefHeight="42"
+                       maxWidth="300"/>
+
+            <Label text="Password"
+                   style="-fx-font-size: 13px; -fx-text-fill: #334155;"/>
+
+            <PasswordField fx:id="passwordField"
+                           promptText="Enter your password"
+                           prefHeight="42"
+                           maxWidth="300"/>
+
+            <Button fx:id="loginButton"
+                    text="LOGIN"
+                    onAction="#handleLogin"
+                    prefWidth="300"
+                    prefHeight="45"
+                    style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 6;"/>
+
+            <Label fx:id="messageLabel"
+                   wrapText="true"
+                   style="-fx-text-fill: #DC2626; -fx-font-size: 12px;"/>
+
+        </VBox>
+
+    </HBox>
+
+</StackPane>

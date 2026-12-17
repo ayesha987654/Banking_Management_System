@@ -1,0 +1,83 @@
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bms.controller.FullStatementController"
+      alignment="CENTER"
+      spacing="12"
+      prefWidth="950"
+      prefHeight="700"
+      style="-fx-background-color: #F1F5F9;">
+
+    <padding>
+        <Insets top="25" right="35" bottom="25" left="35"/>
+    </padding>
+
+    <Label text="Full Account Statement"
+           style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+
+    <Label text="Select Account"/>
+
+    <ComboBox fx:id="accountComboBox"
+              promptText="Choose your account"
+              prefWidth="350"/>
+
+    <Label text="Start Date"/>
+
+    <DatePicker fx:id="startDatePicker"
+                prefWidth="250"/>
+
+    <Label text="End Date"/>
+
+    <DatePicker fx:id="endDatePicker"
+                prefWidth="250"/>
+
+    <Button text="View Statement"
+            fx:id="viewButton"
+            onAction="#handleViewStatement"
+            prefWidth="250"
+            prefHeight="38"
+            style="-fx-background-color: #1E3A8A; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+    <TableView fx:id="transactionTable"
+               prefWidth="880"
+               prefHeight="350">
+
+        <columns>
+            <TableColumn fx:id="dateColumn"
+                         text="Date"
+                         prefWidth="190"/>
+
+            <TableColumn fx:id="typeColumn"
+                         text="Transaction Type"
+                         prefWidth="170"/>
+
+            <TableColumn fx:id="amountColumn"
+                         text="Amount (PKR)"
+                         prefWidth="160"/>
+
+            <TableColumn fx:id="balanceColumn"
+                         text="Resulting Balance (PKR)"
+                         prefWidth="210"/>
+        </columns>
+    </TableView>
+
+    <Label fx:id="messageLabel"
+           text=""
+           wrapText="true"/>
+
+    <Button text="Back to Dashboard"
+            fx:id="backButton"
+            onAction="#handleBack"
+            prefWidth="250"
+            prefHeight="35"/>
+
+</VBox>

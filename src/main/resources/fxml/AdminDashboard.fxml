@@ -1,0 +1,115 @@
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.bms.controller.AdminDashboardController"
+            prefWidth="1100"
+            prefHeight="700"
+            style="-fx-background-color: #F1F5F9;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20"
+              prefHeight="85"
+              style="-fx-background-color: #172438;">
+
+            <padding>
+                <Insets left="35" right="35"/>
+            </padding>
+
+            <Label text="BMS"
+                   style="-fx-font-size: 29px; -fx-font-weight: bold; -fx-text-fill: #4DA3FF;"/>
+
+            <Label text="Administrator Dashboard"
+                   style="-fx-font-size: 19px; -fx-text-fill: white;"/>
+
+            <HBox HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="welcomeLabel"
+                   text="Welcome, Admin"
+                   style="-fx-text-fill: white; -fx-font-size: 17px; -fx-font-weight: bold;"/>
+
+            <Button text="Logout"
+                    onAction="#handleLogout"
+                    prefWidth="105"
+                    prefHeight="38"
+                    style="-fx-background-color: #DC2626; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="25">
+            <padding>
+                <Insets top="35" right="40" bottom="35" left="40"/>
+            </padding>
+
+            <Label text="Administration Overview"
+                   style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #172438;"/>
+
+            <HBox spacing="20">
+                <VBox spacing="12" prefWidth="300"
+                      style="-fx-background-color: white; -fx-background-radius: 10;">
+                    <padding>
+                        <Insets top="25" right="25" bottom="25" left="25"/>
+                    </padding>
+                    <Label text="Customer Management"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                    <Label text="View and manage bank customers." wrapText="true"/>
+                </VBox>
+
+                <VBox spacing="12" prefWidth="300"
+                      style="-fx-background-color: white; -fx-background-radius: 10;">
+                    <padding>
+                        <Insets top="25" right="25" bottom="25" left="25"/>
+                    </padding>
+                    <Label text="Account Management"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                    <Label text="Open, freeze, activate and close accounts." wrapText="true"/>
+                </VBox>
+
+                <VBox spacing="12" prefWidth="300"
+                      style="-fx-background-color: white; -fx-background-radius: 10;">
+                    <padding>
+                        <Insets top="25" right="25" bottom="25" left="25"/>
+                    </padding>
+                    <Label text="Banking Records"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                    <Label text="Review accounts and transaction records." wrapText="true"/>
+                </VBox>
+            </HBox>
+
+            <Label text="Administration Services"
+                   style="-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: #172438;"/>
+
+            <HBox spacing="15">
+                <Button text="Manage Customers"
+                        onAction="#handleManageCustomers"
+                        prefWidth="180" prefHeight="50"/>
+
+                <Button text="Manage Accounts"
+                        onAction="#handleManageAccounts"
+                        prefWidth="180" prefHeight="50"/>
+
+                <Button text="Open New Account"
+                        onAction="#handleOpenAccount"
+                        prefWidth="180" prefHeight="50"/>
+            </HBox>
+
+            <HBox spacing="15">
+                <Button text="View Transactions"
+                        onAction="#handleViewTransactions"
+                        prefWidth="180" prefHeight="50"/>
+
+                <Button text="Change Password"
+                        onAction="#handleChangePassword"
+                        prefWidth="180" prefHeight="50"/>
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>

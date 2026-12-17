@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.bms.controller.CustomerDashboardController"
+            prefWidth="1100"
+            prefHeight="700"
+            style="-fx-background-color: #F1F5F9;">
+
+    <!-- Top Header -->
+    <top>
+        <HBox alignment="CENTER_LEFT"
+              spacing="20"
+              style="-fx-background-color: #172438;"
+              prefHeight="85">
+
+            <padding>
+                <Insets left="35" right="35"/>
+            </padding>
+
+            <Label text="BMS"
+                   style="-fx-font-size: 29px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #4DA3FF;"/>
+
+            <Label text="Customer Dashboard"
+                   style="-fx-font-size: 19px;
+                          -fx-text-fill: white;"/>
+
+            <HBox HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="welcomeLabel"
+                   text="Welcome, Customer"
+                   style="-fx-text-fill: white;
+                          -fx-font-size: 17px;
+                          -fx-font-weight: bold;"/>
+
+            <Button text="Logout"
+                    fx:id="logoutButton"
+                    onAction="#handleLogout"
+                    prefWidth="105"
+                    prefHeight="38"
+                    style="-fx-background-color: #DC2626;
+                           -fx-text-fill: white;
+                           -fx-font-size: 14px;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 6;"/>
+        </HBox>
+    </top>
+
+    <!-- Main Content -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    style="-fx-background: #F1F5F9;
+                           -fx-background-color: #F1F5F9;">
+
+            <content>
+                <VBox spacing="25">
+                    <padding>
+                        <Insets top="35" right="40" bottom="35" left="40"/>
+                    </padding>
+
+                    <Label text="Account Overview"
+                           style="-fx-font-size: 25px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #172438;"/>
+
+                    <!-- Account Summary Cards -->
+                    <HBox spacing="20">
+
+                        <VBox spacing="12" prefWidth="300"
+                              style="-fx-background-color: white;
+                                     -fx-background-radius: 10;">
+                            <padding>
+                                <Insets top="25" right="25" bottom="25" left="25"/>
+                            </padding>
+
+                            <Label text="Total Balance"
+                                   style="-fx-font-size: 15px;
+                                          -fx-text-fill: #64748B;"/>
+
+                            <Label fx:id="balanceLabel"
+                                   text="PKR 0.00"
+                                   style="-fx-font-size: 27px;
+                                          -fx-font-weight: bold;
+                                          -fx-text-fill: #2563EB;"/>
+                        </VBox>
+
+                        <VBox spacing="12" prefWidth="300"
+                              style="-fx-background-color: white;
+                                     -fx-background-radius: 10;">
+                            <padding>
+                                <Insets top="25" right="25" bottom="25" left="25"/>
+                            </padding>
+
+                            <Label text="Account Number"
+                                   style="-fx-font-size: 15px;
+                                          -fx-text-fill: #64748B;"/>
+
+                            <Label fx:id="accountNumberLabel"
+                                   text="Not available"
+                                   style="-fx-font-size: 18px;
+                                          -fx-font-weight: bold;
+                                          -fx-text-fill: #172438;"/>
+                        </VBox>
+
+                        <VBox spacing="12" prefWidth="300"
+                              style="-fx-background-color: white;
+                                     -fx-background-radius: 10;">
+                            <padding>
+                                <Insets top="25" right="25" bottom="25" left="25"/>
+                            </padding>
+
+                            <Label text="Account Status"
+                                   style="-fx-font-size: 15px;
+                                          -fx-text-fill: #64748B;"/>
+
+                            <Label fx:id="statusLabel"
+                                   text="ACTIVE"
+                                   style="-fx-font-size: 20px;
+                                          -fx-font-weight: bold;
+                                          -fx-text-fill: #16A34A;"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <!-- All Bank Accounts -->
+                    <Label text="My Bank Accounts"
+                           style="-fx-font-size: 21px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #172438;"/>
+
+                    <TableView fx:id="accountsTable"
+                               prefHeight="150"
+                               minHeight="150"
+                               maxHeight="150">
+
+                        <columns>
+                            <TableColumn fx:id="accountNumberColumn"
+                                         text="Account Number"
+                                         prefWidth="250"/>
+
+                            <TableColumn fx:id="accountTypeColumn"
+                                         text="Account Type"
+                                         prefWidth="180"/>
+
+                            <TableColumn fx:id="accountBalanceColumn"
+                                         text="Balance (PKR)"
+                                         prefWidth="180"/>
+
+                            <TableColumn fx:id="accountStatusColumn"
+                                         text="Status"
+                                         prefWidth="150"/>
+                        </columns>
+                    </TableView>
+
+                    <!-- Banking Services -->
+                    <Label text="Banking Services"
+                           style="-fx-font-size: 23px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #172438;"/>
+
+                    <HBox spacing="15">
+                        <Button text="Open Bank Account"
+                                fx:id="openAccountButton"
+                                onAction="#handleOpenAccount"
+                                prefWidth="200"
+                                prefHeight="50"/>
+                    </HBox>
+
+                    <HBox spacing="15">
+                        <Button text="Deposit"
+                                fx:id="depositButton"
+                                onAction="#handleDeposit"
+                                prefWidth="150"
+                                prefHeight="50"/>
+
+                        <Button text="Withdraw"
+                                fx:id="withdrawButton"
+                                onAction="#handleWithdraw"
+                                prefWidth="150"
+                                prefHeight="50"/>
+
+                        <Button text="Transfer"
+                                fx:id="transferButton"
+                                onAction="#handleTransfer"
+                                prefWidth="150"
+                                prefHeight="50"/>
+                    </HBox>
+
+                    <HBox spacing="15">
+                        <Button text="Mini Statement"
+                                fx:id="miniStatementButton"
+                                onAction="#handleMiniStatement"
+                                prefWidth="150"
+                                prefHeight="50"/>
+
+                        <Button text="Full Statement"
+                                fx:id="fullStatementButton"
+                                onAction="#handleFullStatement"
+                                prefWidth="150"
+                                prefHeight="50"/>
+
+                        <Button text="My Profile"
+                                fx:id="myProfileButton"
+                                onAction="#handleMyProfile"
+                                prefWidth="150"
+                                prefHeight="50"/>
+                    </HBox>
+
+                    <HBox spacing="15">
+                        <Button text="Change Password"
+                                fx:id="changePasswordButton"
+                                onAction="#handleChangePassword"
+                                prefWidth="150"
+                                prefHeight="50"/>
+                    </HBox>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

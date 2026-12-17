@@ -1,0 +1,50 @@
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.bms.controller.OpenAccountController"
+            prefWidth="600" prefHeight="650">
+
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #172B4D; -fx-padding: 20;">
+            <Label text="BMS - Open New Account"
+                   style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+            <Label text="Create a Savings or Checking account"
+                   style="-fx-text-fill: white; -fx-font-size: 13px;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="14" alignment="CENTER_LEFT" maxWidth="420">
+            <padding>
+                <Insets top="25" right="25" bottom="25" left="25"/>
+            </padding>
+
+            <Label fx:id="customerLabel" text="Customer" />            <ComboBox fx:id="customerComboBox" promptText="Select customer"
+                      maxWidth="Infinity"/>
+
+            <Label text="Account Type"/>
+            <ComboBox fx:id="accountTypeComboBox" promptText="Select account type"
+                      maxWidth="Infinity"/>
+
+            <Label text="Opening Balance (PKR)"/>
+            <TextField fx:id="balanceField" promptText="Enter opening balance"/>
+
+            <Label fx:id="minimumBalanceLabel" text="Minimum Balance (Savings only)"/>            <TextField fx:id="minimumBalanceField" promptText="Enter minimum balance"/>
+
+            <Label fx:id="overdraftLimitLabel" text="Overdraft Limit (Checking only)"/>            <TextField fx:id="overdraftLimitField" promptText="Enter overdraft limit"/>
+
+            <Button text="Open Account" onAction="#handleOpenAccount"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: #172B4D; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+            <Label fx:id="messageLabel" wrapText="true"/>
+
+            <Button text="Back to Dashboard" onAction="#handleBack"
+                    maxWidth="Infinity"/>
+        </VBox>
+    </center>
+
+</BorderPane>
